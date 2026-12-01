@@ -5,1208 +5,435 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b35">
-<title>Our Uni AI | Intelligent University Ecosystem</title>
-
+<title>Our Uni AI | University Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
   --navy:#101b35;
-  --navy2:#172746;
-  --blue:#3979f6;
-  --blue-light:#eaf1ff;
-  --ink:#19243a;
-  --muted:#7b879b;
-  --bg:#f5f7fb;
-  --white:#ffffff;
-  --border:#e9edf4;
-  --green:#159c70;
-  --shadow:0 8px 28px rgba(25,40,75,.055);
-}
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-body {
-  font-family:'DM Sans',sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-  min-height:100vh;
-}
-
-button,input,textarea {font:inherit}
-button {cursor:pointer}
-
-.app {display:flex;min-height:100vh}
-
-/* SIDEBAR */
-
-.sidebar {
-  width:255px;
-  background:var(--navy);
-  color:white;
-  position:fixed;
-  top:0;bottom:0;left:0;
-  padding:25px 17px;
-  display:flex;
-  flex-direction:column;
-  z-index:20;
-  transition:transform .25s;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:4px 10px 30px;
-}
-
-.brand-icon {
-  width:42px;height:42px;
-  border-radius:13px;
-  background:linear-gradient(140deg,#4b8bff,#2352cb);
-  display:grid;place-items:center;
-  font-size:22px;font-weight:800;
-  box-shadow:0 5px 20px #3979f655;
-}
-
-.brand-name {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:20px;font-weight:700;
-  letter-spacing:-.8px;
-}
-
-.brand-sub {
-  font-size:9px;
-  color:#8ea2c6;
-  letter-spacing:2px;
-  margin-top:3px;
-}
-
-.nav-label {
-  color:#7889a8;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  padding:13px 12px 9px;
-}
-
-.nav-link {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:12px 13px;
-  margin:3px 0;
-  border-radius:9px;
-  color:#aab8d0;
-  font-size:13px;
-  font-weight:500;
-  border:0;
-  background:transparent;
-  width:100%;
-  text-align:left;
-  transition:.2s;
-}
-
-.nav-link:hover,.nav-link.active {
-  background:#263d65;
-  color:white;
-}
-
-.nav-link.active {
-  box-shadow:inset 3px 0 #5c96ff;
-}
-
-.nav-icon {
-  width:20px;
-  text-align:center;
-  font-size:17px;
-}
-
-.sidebar-bottom {margin-top:auto}
-
-.sidebar-card {
-  background:#1c3154;
-  border:1px solid #304568;
-  border-radius:12px;
-  padding:15px;
-  margin-bottom:17px;
-}
-
-.sidebar-card strong {font-size:12px}
-.sidebar-card p {
-  font-size:11px;
-  color:#a5b5d1;
-  line-height:1.6;
-  margin:7px 0 12px;
-}
-
-.sidebar-card button {
-  background:#3979f6;
-  border:0;color:white;
-  padding:9px 12px;
-  border-radius:7px;
-  font-size:11px;font-weight:700;
-  width:100%;
-}
-
-.profile {
-  display:flex;align-items:center;
-  gap:10px;padding:14px 7px 0;
-  border-top:1px solid #2c3d5c;
-}
-
-.avatar {
-  width:36px;height:36px;
-  border-radius:50%;
-  background:#dce8ff;
-  color:#2859b9;
-  display:grid;place-items:center;
-  font-weight:800;font-size:13px;
-}
-
-.profile strong {font-size:12px}
-.profile small {display:block;color:#8fa1c1;font-size:10px;margin-top:3px}
-
-/* MAIN */
-
-.main {
-  margin-left:255px;
-  width:calc(100% - 255px);
-  min-height:100vh;
-}
-
-.topbar {
-  height:76px;
-  background:white;
-  border-bottom:1px solid var(--border);
-  padding:0 38px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.top-left {display:flex;align-items:center;gap:14px}
-
-.breadcrumb {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.breadcrumb strong {color:var(--ink)}
-
-.top-right {display:flex;align-items:center;gap:17px}
-
-.search {
-  border:1px solid var(--border);
-  background:#f8f9fc;
-  border-radius:8px;
-  padding:10px 13px;
-  width:210px;
-  font-size:11px;
-  outline:none;
-}
-
-.search:focus {border-color:var(--blue)}
-
-.icon-btn {
-  border:0;background:transparent;
-  font-size:19px;color:#64718a;
-  position:relative;
-}
-
-.notification-dot {
-  width:6px;height:6px;
-  background:#ed6572;
-  border-radius:50%;
-  position:absolute;right:0;top:1px;
-}
-
-.menu-btn {
-  display:none;
-  background:none;border:0;
-  font-size:23px;
-}
-
-.content {
-  max-width:1500px;
-  margin:auto;
-  padding:34px 38px 55px;
-}
-
-.page {display:none}
-.page.active {display:block;animation:fade .3s}
-
-@keyframes fade {
-  from {opacity:0;transform:translateY(5px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-/* GENERAL */
-
-.eyebrow {
-  color:var(--blue);
-  text-transform:uppercase;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.6px;
-  margin-bottom:10px;
-}
-
-.page-heading {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:27px;
-  font-weight:700;
-  letter-spacing:-1px;
-}
-
-.subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:7px;
-  line-height:1.7;
-}
-
-.section-heading {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:16px;
-  font-weight:700;
-}
-
-.section-row {
-  display:flex;justify-content:space-between;
-  align-items:center;
-  margin:30px 0 16px;
-}
-
-.text-link {
-  color:var(--blue);
-  font-size:11px;font-weight:700;
-  border:0;background:none;
-}
-
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:21px;
-  box-shadow:var(--shadow);
-}
-
-.grid {display:grid;gap:17px}
-.stats-grid {grid-template-columns:repeat(4,1fr);margin-top:27px}
-
-.stat-card {
-  padding:19px;
-  position:relative;
-  overflow:hidden;
-}
-
-.stat-top {
-  display:flex;justify-content:space-between;
-  align-items:center;
-}
-
-.stat-icon {
-  width:39px;height:39px;
-  display:grid;place-items:center;
-  background:var(--blue-light);
-  color:var(--blue);
-  border-radius:10px;
-  font-size:18px;
-}
-
-.stat-number {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:27px;font-weight:700;
-  margin-top:17px;
-}
-
-.stat-label {font-size:11px;color:var(--muted);margin-top:3px}
-.stat-note {font-size:10px;color:var(--green);margin-top:10px}
-
-/* HERO */
-
-.hero {
-  background:linear-gradient(115deg,#122344 0%,#1d3d70 62%,#2855a0 100%);
-  border-radius:17px;
-  padding:35px 35px;
-  color:white;
-  position:relative;
-  overflow:hidden;
-  min-height:205px;
-  display:flex;align-items:center;
-}
-
-.hero:before {
-  content:"";
-  position:absolute;
-  width:300px;height:300px;
-  border:1px solid #ffffff18;
-  border-radius:50%;
-  right:80px;top:-150px;
-  box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06;
-}
-
-.hero-content {position:relative;z-index:1;max-width:600px}
-.hero-label {
-  color:#a9c8ff;font-size:10px;
-  font-weight:700;letter-spacing:1.5px;
-  text-transform:uppercase;
-}
-
-.hero h1 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:31px;
-  line-height:1.2;
-  margin:13px 0 10px;
-  letter-spacing:-1px;
-}
-
-.hero p {
-  color:#c4d3ec;
-  font-size:12px;line-height:1.7;
-  max-width:490px;
-}
-
-.hero-actions {display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-
-.primary-btn,.secondary-btn {
-  border:0;border-radius:8px;
-  padding:11px 16px;
-  font-size:11px;font-weight:700;
-}
-
-.primary-btn {background:#fff;color:#204c9e}
-.secondary-btn {
-  background:#ffffff16;color:white;
-  border:1px solid #ffffff35;
-}
-
-/* DASHBOARD */
-
-.dashboard-grid {
-  display:grid;
-  grid-template-columns:1.55fr 1fr;
-  gap:17px;
-}
-
-.module-grid {grid-template-columns:repeat(3,1fr)}
-
-.module-card {
-  padding:20px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.module-card:hover {
-  transform:translateY(-3px);
-  border-color:#c7d8ff;
-}
-
-.module-icon {
-  width:43px;height:43px;
-  border-radius:11px;
-  display:grid;place-items:center;
-  font-size:20px;margin-bottom:15px;
-}
-
-.module-card h3 {font-size:13px;margin-bottom:7px}
-.module-card p {font-size:10px;color:var(--muted);line-height:1.7}
-.module-arrow {color:var(--blue);font-size:11px;font-weight:700;margin-top:15px}
-
-.activity-item {
-  display:flex;gap:12px;
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
-}
-
-.activity-item:last-child {border:0}
-.activity-icon {
-  width:34px;height:34px;
-  border-radius:9px;
-  display:grid;place-items:center;
-  background:#eef3ff;font-size:15px;
-}
-
-.activity-item strong {font-size:11px}
-.activity-item p {font-size:10px;color:var(--muted);margin-top:4px}
-
-/* PAGE CONTENT */
-
-.tool-grid {grid-template-columns:repeat(2,1fr);margin-top:24px}
-
-.tool-card h3 {font-size:14px;margin:13px 0 7px}
-.tool-card p {font-size:11px;color:var(--muted);line-height:1.7}
-.tool-card button {
-  margin-top:15px;
-  background:var(--blue-light);
-  color:var(--blue);
-  border:0;border-radius:7px;
-  padding:9px 12px;
-  font-size:10px;font-weight:700;
-}
-
-.input-box {
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px;
-  margin-top:12px;
-  font-size:12px;
-  outline:none;
-  resize:vertical;
-}
-
-.input-box:focus {border-color:var(--blue)}
-
-.chat-window {
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:white;
-  margin-top:20px;
-  min-height:350px;
-  display:flex;flex-direction:column;
-}
-
-.chat-messages {
-  flex:1;padding:20px;
-  display:flex;flex-direction:column;gap:15px;
-}
-
-.message {
-  max-width:85%;
-  padding:13px 15px;
-  border-radius:11px;
-  font-size:12px;line-height:1.7;
-}
-
-.message.ai {background:#f0f4fc;align-self:flex-start}
-.message.user {background:#e6efff;align-self:flex-end}
-
-.chat-input {
-  display:flex;gap:10px;
-  padding:14px;
-  border-top:1px solid var(--border);
-}
-
-.chat-input input {
-  flex:1;border:1px solid var(--border);
-  padding:12px;border-radius:8px;
-  outline:none;font-size:12px;
-}
-
-.chat-input button {
-  background:var(--blue);color:white;
-  border:0;border-radius:8px;
-  padding:0 18px;font-size:12px;font-weight:700;
-}
-
-.result-box {
-  background:#f6f8fc;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:16px;
-  margin-top:15px;
-  font-size:12px;
-  line-height:1.8;
-  white-space:pre-wrap;
-}
-
-.empty-state {
-  text-align:center;padding:35px 15px;
-  color:var(--muted);font-size:12px;
-}
-
-.footer {
-  margin-top:45px;padding-top:20px;
-  border-top:1px solid var(--border);
-  color:#98a2b3;font-size:10px;
-  display:flex;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;
-}
-
-.tag {
-  display:inline-block;
-  background:#edf3ff;color:#356bd2;
-  border-radius:5px;padding:5px 8px;
-  font-size:9px;font-weight:700;
-}
-
-@media(max-width:1100px) {
-  .stats-grid {grid-template-columns:repeat(2,1fr)}
-  .module-grid {grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:750px) {
-  .sidebar {transform:translateX(-100%)}
-  .sidebar.open {transform:translateX(0)}
-  .main {margin-left:0;width:100%}
-  .topbar {padding:0 17px}
-  .menu-btn {display:block}
-  .search {width:135px}
-  .content {padding:25px 17px}
-  .dashboard-grid {grid-template-columns:1fr}
-  .hero {padding:25px 21px}
-  .hero h1 {font-size:26px}
-  .tool-grid {grid-template-columns:1fr}
-}
-
-@media(max-width:420px) {
-  .stats-grid {grid-template-columns:1fr 1fr}
-  .module-grid {grid-template-columns:1fr}
-  .search {display:none}
-  .stat-number {font-size:23px}
-}
+  --navy2:#182746;
+  --blue:#526df5;
+  --blue-light:#edf0ff;
+  --purple:#8568e9;
+  --ink:#202b40;
+  --muted:#8791a5;
+  --line:#e9edf4;
+  --bg:#f6f8fc;
+  --white:#fff;
+  --green:#20a779;
+  --shadow:0 12px 35px rgba(25,40,75,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--navy);color:white;padding:25px 17px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:20;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 9px 29px}
+.brand-icon{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#647cff,#8b67e9);display:grid;place-items:center;font-size:21px;font-weight:800}
+.brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.5px}
+.brand-sub{font-size:9px;color:#aab6d1;letter-spacing:1.7px;margin-top:4px}
+.nav-label{font-size:10px;color:#8593b1;font-weight:700;letter-spacing:1.4px;padding:13px 11px 9px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#b8c3d9;padding:12px 13px;border-radius:10px;text-align:left;font-size:13px;margin:2px 0;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:#25385d;color:white}
+.nav-btn.active{box-shadow:inset 3px 0 #8292ff}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding-top:25px}
+.sidebar-note{background:#1b2b4b;border:1px solid #304365;padding:15px;border-radius:13px;font-size:11px;color:#bdc8dc;line-height:1.7}
+.sidebar-note strong{display:block;color:white;margin-bottom:5px;font-size:12px}
+.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:10}
+.top-left{display:flex;align-items:center;gap:15px}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.breadcrumb strong{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:15px}
+.status{font-size:11px;color:var(--green);background:#eaf8f2;padding:7px 11px;border-radius:20px;font-weight:700}
+.avatar{width:36px;height:36px;background:#e8ebff;color:#526df5;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px}
+.menu-toggle{display:none;border:0;background:white;font-size:21px}
+.content{max-width:1450px;margin:auto;padding:32px 36px 60px}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}
+h1{font-size:29px;letter-spacing:-1px;margin:0 0 9px}
+h2{font-size:20px;letter-spacing:-.5px;margin:0 0 8px}
+h3{font-size:14px;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.hero{background:linear-gradient(115deg,#172747,#283d70 68%,#4d5ec1);border-radius:19px;color:white;padding:31px 34px;position:relative;overflow:hidden;margin-bottom:25px}
+.hero:after{content:"✦";position:absolute;right:7%;top:-42px;font-size:190px;color:rgba(255,255,255,.055)}
+.hero h1{font-size:28px;max-width:650px;position:relative;z-index:1}
+.hero p{color:#c7d2e9;font-size:13px;max-width:610px;line-height:1.8;position:relative;z-index:1}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.17);padding:7px 11px;border-radius:20px;font-size:10px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:27px}
+.stat,.panel,.module-card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 12px rgba(20,40,80,.025)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.stat-icon{width:33px;height:33px;background:var(--blue-light);border-radius:10px;display:grid;place-items:center;font-size:16px}
+.stat strong{display:block;font-size:25px;font-family:'Plus Jakarta Sans',sans-serif;margin-top:12px}
+.stat small{font-size:10px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px;gap:15px}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.module-card{cursor:pointer;transition:.2s}
+.module-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7dcff}
+.module-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:15px}
+.module-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 15px}
+.module-link{font-size:11px;color:var(--blue);font-weight:800}
+.two-col{display:grid;grid-template-columns:1.35fr .85fr;gap:17px}
+.panel{padding:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.panel-head span{font-size:11px;color:var(--muted)}
+.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.activity:last-child{border:0}
+.activity-icon{width:34px;height:34px;border-radius:10px;background:#f0f2ff;display:grid;place-items:center}
+.activity strong{font-size:12px;display:block}
+.activity small{font-size:10px;color:var(--muted)}
+.quote{background:#f4f5ff;border-radius:12px;padding:17px;font-size:12px;line-height:1.8;color:#535f86}
+.quote strong{display:block;color:#526df5;font-size:10px;margin-top:10px}
+.page-heading{margin-bottom:23px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:18px;align-items:start}
+.chat-panel{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.chat-heading{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.chat-heading-left{display:flex;align-items:center;gap:11px}
+.ai-orb{height:39px;width:39px;border-radius:13px;background:linear-gradient(135deg,#596fff,#9a6ce9);display:grid;place-items:center;color:white;font-size:19px}
+.chat-heading h3{margin:0;font-size:13px}
+.chat-heading small{font-size:10px;color:var(--green)}
+.demo-label{font-size:9px;background:#fff5e5;color:#a66c17;padding:6px 9px;border-radius:20px;font-weight:800}
+.chat-messages{height:405px;overflow-y:auto;padding:22px;background:#fcfdff}
+.message{display:flex;gap:10px;margin-bottom:18px;align-items:flex-start}
+.message.user{flex-direction:row-reverse}
+.message-avatar{height:29px;width:29px;border-radius:10px;flex-shrink:0;background:#edf0ff;display:grid;place-items:center;font-size:13px}
+.message.user .message-avatar{background:#e5e9f4}
+.message-body{max-width:83%;background:white;border:1px solid var(--line);border-radius:4px 13px 13px 13px;padding:12px 14px;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.message.user .message-body{background:#526df5;color:white;border:0;border-radius:13px 4px 13px 13px}
+.message-time{font-size:9px;color:#a0a8b8;margin-top:5px}
+.chat-input-area{padding:15px 17px;border-top:1px solid var(--line)}
+.chat-input-wrap{display:flex;align-items:end;border:1px solid #dfe4ef;border-radius:13px;padding:8px;gap:8px}
+.chat-input-wrap textarea{flex:1;border:0;outline:0;resize:none;min-height:39px;max-height:110px;padding:9px;font-size:12px;color:var(--ink)}
+.send-btn,.primary-btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 16px;font-size:11px;font-weight:800}
+.send-btn{height:38px;width:40px;padding:0;font-size:17px}
+.input-hint{font-size:9px;color:#9aa3b3;margin:9px 3px 0}
+.quick-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.prompt-chip{border:1px solid #e3e7f1;background:white;color:#66718a;padding:8px 10px;border-radius:20px;font-size:10px}
+.prompt-chip:hover{border-color:var(--blue);color:var(--blue)}
+.tool-card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:13px}
+.tool-card h3{margin-bottom:12px}
+.tool-option{width:100%;background:#fafbfe;border:1px solid #edf0f5;border-radius:9px;padding:11px;text-align:left;font-size:11px;color:#536078;margin:5px 0}
+.tool-option:hover{border-color:#bfc8ff;background:#f5f6ff}
+.note{font-size:10px;line-height:1.7;color:var(--muted)}
+.field{width:100%;padding:12px;border:1px solid #e1e6ef;border-radius:10px;outline:0;font-size:12px;margin:7px 0 13px;background:white}
+.field:focus{border-color:var(--blue)}
+label{font-size:11px;font-weight:700;color:#5b657a}
+.result{background:#f6f7ff;border:1px solid #e7eaff;border-radius:12px;padding:17px;margin-top:15px;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.result h3{margin-bottom:8px}
+.library-results{display:grid;gap:10px;margin-top:15px}
+.library-item{padding:14px;border:1px solid var(--line);border-radius:11px}
+.library-item strong{font-size:12px}
+.library-item p{font-size:11px;color:var(--muted);margin:6px 0}
+.badge{font-size:9px;padding:5px 8px;border-radius:15px;background:#eef1ff;color:#5367dc}
+.footer{text-align:center;font-size:10px;color:#9ba4b5;padding:25px 0}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:35px 15px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.workspace-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tool-card{margin:0}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{padding:0 17px}.content{padding:23px 17px 45px}.top-actions .status{display:none}.hero{padding:24px}.hero h1{font-size:23px}.two-col{grid-template-columns:1fr}.workspace-tools{grid-template-columns:1fr}.chat-messages{height:390px}}
+@media(max-width:470px){.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.grid-3{grid-template-columns:1fr}.topbar{height:62px}.content{padding-top:20px}h1{font-size:24px}.demo-label{font-size:8px}.chat-heading{padding:14px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
-<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-
   <div class="brand">
     <div class="brand-icon">U</div>
-    <div>
-      <div class="brand-name">Our Uni AI</div>
-      <div class="brand-sub">UNIVERSITY INTELLIGENCE</div>
-    </div>
+    <div><div class="brand-name">Our Uni AI</div><div class="brand-sub">UNIVERSITY INTELLIGENCE</div></div>
   </div>
-
-  <div class="nav-label">MAIN MENU</div>
-
-  <button class="nav-link active" data-page="dashboard">
-    <span class="nav-icon">⌂</span> Dashboard
-  </button>
-  <button class="nav-link" data-page="learning">
-    <span class="nav-icon">◈</span> AI Learning
-  </button>
-  <button class="nav-link" data-page="research">
-    <span class="nav-icon">⌕</span> AI Research
-  </button>
-  <button class="nav-link" data-page="library">
-    <span class="nav-icon">▤</span> Smart Library
-  </button>
-  <button class="nav-link" data-page="insights">
-    <span class="nav-icon">▥</span> University Insights
-  </button>
-
-  <div class="nav-label">DISCOVER</div>
-
-  <button class="nav-link" data-page="innovation">
-    <span class="nav-icon">✧</span> Innovation Hub
-  </button>
-  <button class="nav-link" data-page="responsible">
-    <span class="nav-icon">⬡</span> Responsible AI
-  </button>
-  <button class="nav-link" data-page="community">
-    <span class="nav-icon">♧</span> Community
-  </button>
-
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+  <button class="nav-btn" data-page="learning"><span class="nav-icon">✧</span>AI Learning Assistant</button>
+  <button class="nav-btn" data-page="research"><span class="nav-icon">⌕</span>AI Research Workspace</button>
+  <button class="nav-btn" data-page="library"><span class="nav-icon">▤</span>Smart Digital Library</button>
+  <div class="nav-label">UNIVERSITY ECOSYSTEM</div>
+  <button class="nav-btn" data-page="insights"><span class="nav-icon">▥</span>University Insights</button>
+  <button class="nav-btn" data-page="innovation"><span class="nav-icon">✦</span>Innovation Hub</button>
+  <button class="nav-btn" data-page="responsible"><span class="nav-icon">◇</span>Responsible AI Centre</button>
+  <button class="nav-btn" data-page="community"><span class="nav-icon">◎</span>University Community</button>
   <div class="sidebar-bottom">
-    <div class="sidebar-card">
-      <strong>Explore the future of AI</strong>
-      <p>Discover how artificial intelligence can expand human knowledge and potential.</p>
-      <button onclick="navigate('innovation')">Explore Innovation →</button>
-    </div>
-
-    <div class="profile">
-      <div class="avatar">OU</div>
-      <div>
-        <strong>Our Uni AI</strong>
-        <small>Platform Preview · Guest</small>
-      </div>
-    </div>
+    <div class="sidebar-note"><strong>Human agency. Intelligent futures.</strong>AI should expand human potential, strengthen research and transform university learning.</div>
   </div>
 </aside>
 
-<!-- MAIN CONTENT -->
 <main class="main">
-
 <header class="topbar">
   <div class="top-left">
-    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-    <div class="breadcrumb">Our Uni AI / <strong id="breadcrumb">Dashboard</strong></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <div class="breadcrumb">Our Uni AI <span style="color:#c3cad6"> / </span><strong id="breadcrumb">Dashboard</strong></div>
   </div>
-
-  <div class="top-right">
-    <input class="search" id="globalSearch" placeholder="Search platform..." onkeydown="if(event.key==='Enter')searchPlatform()">
-    <button class="icon-btn" onclick="showNotice('Notifications','You are viewing the initial platform preview.')">
-      ♧<span class="notification-dot"></span>
-    </button>
-    <div class="avatar">OU</div>
-  </div>
+  <div class="top-actions"><span class="status">● Platform online</span><div class="avatar">U</div></div>
 </header>
 
 <div class="content">
-
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
-
   <div class="hero">
-    <div class="hero-content">
-      <div class="hero-label">THE INTELLIGENT UNIVERSITY ECOSYSTEM</div>
-      <h1>Welcome to the future<br>of university intelligence.</h1>
-      <p>
-        A connected ecosystem where artificial intelligence,
-        academic knowledge and human creativity come together
-        to transform learning, research and innovation.
-      </p>
-      <div class="hero-actions">
-        <button class="primary-btn" onclick="navigate('learning')">Explore AI Learning →</button>
-        <button class="secondary-btn" onclick="navigate('research')">Discover Research</button>
-      </div>
-    </div>
+    <span class="hero-tag">THE INTELLIGENT UNIVERSITY</span>
+    <h1>Welcome to a new era of university intelligence.</h1>
+    <p>Learn with intelligence. Research with purpose. Innovate without limits. Your connected academic workspace starts here.</p>
   </div>
-
-  <div class="grid stats-grid">
-    <div class="card stat-card">
-      <div class="stat-top">
-        <span class="stat-label">Platform Modules</span>
-        <div class="stat-icon">◈</div>
-      </div>
-      <div class="stat-number">07</div>
-      <div class="stat-note">University ecosystem modules</div>
-    </div>
-
-    <div class="card stat-card">
-      <div class="stat-top">
-        <span class="stat-label">Core Capabilities</span>
-        <div class="stat-icon">✧</div>
-      </div>
-      <div class="stat-number">AI</div>
-      <div class="stat-note">Learning, research and discovery</div>
-    </div>
-
-    <div class="card stat-card">
-      <div class="stat-top">
-        <span class="stat-label">User Categories</span>
-        <div class="stat-icon">♧</div>
-      </div>
-      <div class="stat-number">03</div>
-      <div class="stat-note">Students, lecturers and administrators</div>
-    </div>
-
-    <div class="card stat-card">
-      <div class="stat-top">
-        <span class="stat-label">Platform Status</span>
-        <div class="stat-icon">◎</div>
-      </div>
-      <div class="stat-number" style="font-size:21px">Preview</div>
-      <div class="stat-note">Frontend development stage</div>
-    </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top">Academic modules <span class="stat-icon">▦</span></div><strong>07</strong><small>Connected platform areas</small></div>
+    <div class="stat"><div class="stat-top">Learning tools <span class="stat-icon">✧</span></div><strong>06</strong><small>Tools in the learning workspace</small></div>
+    <div class="stat"><div class="stat-top">Research support <span class="stat-icon">⌕</span></div><strong>04</strong><small>Research planning features</small></div>
+    <div class="stat"><div class="stat-top">AI status <span class="stat-icon">◈</span></div><strong style="font-size:19px">Demo</strong><small>Secure AI integration is next</small></div>
   </div>
-
-  <div class="section-row">
-    <div>
-      <div class="section-heading">Explore the ecosystem</div>
-      <p class="subtitle">Discover the intelligence behind modern university experiences.</p>
-    </div>
+  <div class="section-head"><div><h2>Your university workspace</h2><p>Explore the intelligence tools available on the platform.</p></div></div>
+  <div class="grid-3">
+    <div class="module-card" data-go="learning"><div class="module-icon" style="background:#edf0ff">✧</div><h3>AI Learning Assistant</h3><p>Explore concepts, ask academic questions and organise your study sessions.</p><span class="module-link">Open learning workspace →</span></div>
+    <div class="module-card" data-go="research"><div class="module-icon" style="background:#f2edff">⌕</div><h3>AI Research Workspace</h3><p>Develop research topics, questions, objectives and project frameworks.</p><span class="module-link">Explore research tools →</span></div>
+    <div class="module-card" data-go="library"><div class="module-icon" style="background:#e8f8f3">▤</div><h3>Smart Digital Library</h3><p>Search an introductory collection of academic resource categories.</p><span class="module-link">Explore library →</span></div>
+    <div class="module-card" data-go="insights"><div class="module-icon" style="background:#fff2e6">▥</div><h3>University Insights</h3><p>A future workspace for academic information and institutional analytics.</p><span class="module-link">View insights →</span></div>
+    <div class="module-card" data-go="innovation"><div class="module-icon" style="background:#eaf5ff">✦</div><h3>Innovation Hub</h3><p>Explore ideas, prototypes and opportunities for university innovation.</p><span class="module-link">Explore innovation →</span></div>
+    <div class="module-card" data-go="responsible"><div class="module-icon" style="background:#fceefa">◇</div><h3>Responsible AI Centre</h3><p>Discover responsible AI principles, academic integrity and human oversight.</p><span class="module-link">Explore principles →</span></div>
   </div>
-
-  <div class="grid module-grid">
-
-    <div class="card module-card" onclick="navigate('learning')">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">◈</div>
-      <h3>AI Learning Assistant</h3>
-      <p>Explore personalized academic support, explanations and learning strategies.</p>
-      <div class="module-arrow">Explore learning →</div>
-    </div>
-
-    <div class="card module-card" onclick="navigate('research')">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">⌕</div>
-      <h3>AI Research Workspace</h3>
-      <p>Discover research ideas, academic questions and structured research planning.</p>
-      <div class="module-arrow">Explore research →</div>
-    </div>
-
-    <div class="card module-card" onclick="navigate('library')">
-      <div class="module-icon" style="background:#fff3e6;color:#e58a35">▤</div>
-      <h3>Smart Digital Library</h3>
-      <p>Discover academic knowledge and organize learning resources.</p>
-      <div class="module-arrow">Explore library →</div>
-    </div>
-
-    <div class="card module-card" onclick="navigate('insights')">
-      <div class="module-icon" style="background:#f2edff;color:#8457d8">▥</div>
-      <h3>University Insights</h3>
-      <p>Explore the role of data and AI in university decision-making.</p>
-      <div class="module-arrow">Explore insights →</div>
-    </div>
-
-    <div class="card module-card" onclick="navigate('innovation')">
-      <div class="module-icon" style="background:#fff0f3;color:#df5a79">✧</div>
-      <h3>Innovation Hub</h3>
-      <p>Discover emerging technologies, AI applications and new possibilities.</p>
-      <div class="module-arrow">Explore innovation →</div>
-    </div>
-
-    <div class="card module-card" onclick="navigate('responsible')">
-      <div class="module-icon" style="background:#e8f5fa;color:#3289a9">⬡</div>
-      <h3>Responsible AI Centre</h3>
-      <p>Explore AI ethics, academic integrity, transparency and human oversight.</p>
-      <div class="module-arrow">Explore responsibility →</div>
-    </div>
-
-  </div>
-
-  <div class="section-row">
-    <div class="section-heading">Our guiding philosophy</div>
-  </div>
-
-  <div class="card" style="background:#eef3ff;border-color:#dce6fb">
-    <div class="eyebrow">HUMAN-CENTRED ARTIFICIAL INTELLIGENCE</div>
-    <h2 style="font-family:'Space Grotesk';font-size:22px;line-height:1.5;color:#183665">
-      "The future of AI is not about human erasure, but the radical transformation of human agency."
-    </h2>
-    <p class="subtitle">Our Uni AI — Foundational Philosophy</p>
-  </div>
-
+  <div class="section-head"><div><h2>Our guiding philosophy</h2><p>Technology should serve knowledge and human progress.</p></div></div>
+  <div class="quote">“The future of AI is not about human erasure, but the radical transformation of human agency.”<strong>OUR UNI AI · FOUNDATIONAL PRINCIPLE</strong></div>
 </section>
 
-<!-- AI LEARNING -->
 <section class="page" id="learning">
-  <div class="eyebrow">ACADEMIC INTELLIGENCE</div>
-  <h1 class="page-heading">AI Learning Assistant</h1>
-  <p class="subtitle">A learning environment designed to support academic understanding and intellectual development.</p>
+  <div class="page-heading"><div class="eyebrow">INTELLIGENT LEARNING</div><h1>AI Learning Assistant</h1><p class="subtitle">Your academic companion for understanding concepts, exploring ideas and strengthening your learning.</p></div>
+  <div class="workspace">
+    <div class="chat-panel">
+      <div class="chat-heading">
+        <div class="chat-heading-left"><div class="ai-orb">✧</div><div><h3>Uni AI Tutor</h3><small>● Demonstration assistant</small></div></div>
+        <span class="demo-label">DEMO MODE</span>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message"><div class="message-avatar">✧</div><div><div class="message-body">Hello! Welcome to your Our Uni AI Learning Assistant.
 
-  <div class="grid tool-grid">
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">◈</div>
-      <h3>Concept Explorer</h3>
-      <p>Explore complex academic concepts through simplified explanations and examples.</p>
-      <button onclick="setLearningPrompt('Explain artificial intelligence in simple university-level terms.')">Explore a concept</button>
-    </div>
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">▤</div>
-      <h3>Study Planner</h3>
-      <p>Organize academic goals, study activities and revision priorities.</p>
-      <button onclick="setLearningPrompt('Help me create a weekly university study plan.')">Create a study plan</button>
-    </div>
-  </div>
+I can demonstrate academic explanations, study guidance and learning support.
 
-  <div class="section-row">
-    <div class="section-heading">Learning conversation</div>
-    <span class="tag">DEMO MODE</span>
-  </div>
-
-  <div class="chat-window">
-    <div class="chat-messages" id="learningMessages">
-      <div class="message ai">
-        Welcome to Our Uni AI Learning Assistant. I am currently a demonstration interface. Actual AI integration will be added in a later development phase.
-        <br><br>What academic concept would you like to explore?
+What subject or concept would you like to explore today?</div><div class="message-time">Uni AI Tutor · Just now</div></div></div>
+      </div>
+      <div class="chat-input-area">
+        <div class="chat-input-wrap"><textarea id="chatInput" rows="1" placeholder="Ask an academic question..."></textarea><button class="send-btn" id="sendBtn" title="Send message">➤</button></div>
+        <div class="input-hint">Press Enter to send · Shift + Enter for a new line</div>
+        <div class="quick-prompts">
+          <button class="prompt-chip" data-prompt="Explain artificial intelligence in simple terms.">Explain a concept</button>
+          <button class="prompt-chip" data-prompt="Give me a structured study plan for this week.">Create study plan</button>
+          <button class="prompt-chip" data-prompt="Show me how to write effective academic notes.">Study notes</button>
+          <button class="prompt-chip" data-prompt="Explain the difference between qualitative and quantitative research.">Research methods</button>
+        </div>
       </div>
     </div>
-    <div class="chat-input">
-      <input id="learningInput" placeholder="Ask an academic question..." onkeydown="if(event.key==='Enter')sendLearning()">
-      <button onclick="sendLearning()">Send ↑</button>
-    </div>
+    <aside class="workspace-tools">
+      <div class="tool-card"><h3>✦ Learning tools</h3>
+        <button class="tool-option" data-prompt="Explain a difficult university concept step by step, using examples.">Concept explainer →</button>
+        <button class="tool-option" data-prompt="Help me create concise academic revision notes with headings and key points.">Revision notes →</button>
+        <button class="tool-option" data-prompt="Create a realistic seven-day university study timetable.">Study planner →</button>
+        <button class="tool-option" data-prompt="Create ten practice questions with answers on a university topic.">Practice questions →</button>
+      </div>
+      <div class="tool-card"><h3>◈ Learning principles</h3><p class="note">Understand before memorising. Evaluate information critically. Use AI as a learning aid, not a substitute for your own academic judgement.</p></div>
+      <div class="tool-card"><h3>AI connection</h3><span class="badge">Not connected yet</span><p class="note" style="margin-top:10px">This is an interactive demonstration. A real AI model will be connected through a secure backend in a later development stage.</p></div>
+    </aside>
   </div>
 </section>
 
-<!-- RESEARCH -->
 <section class="page" id="research">
-  <div class="eyebrow">KNOWLEDGE AND DISCOVERY</div>
-  <h1 class="page-heading">AI Research Workspace</h1>
-  <p class="subtitle">A digital environment for exploring research problems, developing ideas and organizing academic investigations.</p>
-
-  <div class="grid tool-grid">
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">⌕</div>
-      <h3>Research Topic Explorer</h3>
-      <p>Develop research directions from a subject area or academic interest.</p>
-      <textarea class="input-box" id="researchTopic" rows="3" placeholder="Enter a research subject, e.g. Artificial Intelligence in University Education"></textarea>
-      <button onclick="generateResearch()">Explore research ideas</button>
-      <div id="researchResult"></div>
-    </div>
-
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">▥</div>
-      <h3>Research Framework</h3>
-      <p>Understand the essential components of an academic research project.</p>
-      <button onclick="showResearchFramework()">View research framework</button>
-      <div id="frameworkResult"></div>
-    </div>
+  <div class="page-heading"><div class="eyebrow">RESEARCH & DISCOVERY</div><h1>AI Research Workspace</h1><p class="subtitle">Move from an initial idea to a structured academic research direction.</p></div>
+  <div class="panel">
+    <h2>Research topic explorer</h2><p class="subtitle">Enter a subject area to receive a demonstration research framework.</p>
+    <label for="researchTopic">Research subject or topic</label>
+    <input class="field" id="researchTopic" placeholder="e.g. Artificial intelligence in university education">
+    <button class="primary-btn" id="generateResearch">Generate research framework</button>
+    <div id="researchResult"></div>
+  </div>
+  <div class="grid-3" style="margin-top:17px">
+    <div class="module-card"><div class="module-icon" style="background:#edf0ff">01</div><h3>Problem identification</h3><p>Define the research problem, context and knowledge gap.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#f2edff">02</div><h3>Research questions</h3><p>Develop focused and researchable questions.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#e8f8f3">03</div><h3>Research objectives</h3><p>Translate research questions into clear objectives.</p></div>
   </div>
 </section>
 
-<!-- LIBRARY -->
 <section class="page" id="library">
-  <div class="eyebrow">DIGITAL KNOWLEDGE CENTRE</div>
-  <h1 class="page-heading">Smart University Library</h1>
-  <p class="subtitle">A proposed intelligent gateway to academic resources, scholarly materials and digital knowledge.</p>
-
-  <div class="card" style="margin-top:25px">
-    <div class="section-heading">Discover academic resources</div>
-    <p class="subtitle">Search for a subject, research area or academic resource.</p>
-    <input class="input-box" id="librarySearch" placeholder="Search academic resources..." onkeydown="if(event.key==='Enter')searchLibrary()">
-    <button class="primary-btn" style="margin-top:12px;background:var(--blue);color:white" onclick="searchLibrary()">Search library</button>
-    <div id="libraryResult"></div>
-  </div>
-
-  <div class="section-row"><div class="section-heading">Knowledge categories</div></div>
-
-  <div class="grid module-grid">
-    <div class="card module-card" onclick="libraryCategory('Artificial Intelligence')">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">✧</div>
-      <h3>Artificial Intelligence</h3>
-      <p>AI, machine learning and intelligent systems.</p>
-    </div>
-    <div class="card module-card" onclick="libraryCategory('Information Science')">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">▤</div>
-      <h3>Information Science</h3>
-      <p>Information management and knowledge systems.</p>
-    </div>
-    <div class="card module-card" onclick="libraryCategory('Research Methods')">
-      <div class="module-icon" style="background:#fff3e6;color:#e58a35">⌕</div>
-      <h3>Research Methods</h3>
-      <p>Research design, methodology and analysis.</p>
-    </div>
+  <div class="page-heading"><div class="eyebrow">KNOWLEDGE & RESOURCES</div><h1>Smart Digital Library</h1><p class="subtitle">A starting point for discovering academic resource categories and planning your research reading.</p></div>
+  <div class="panel">
+    <h2>Explore the academic collection</h2>
+    <p class="subtitle">Search the sample categories below.</p>
+    <input class="field" id="librarySearch" placeholder="Search books, journals, subjects or resources...">
+    <div id="libraryResults" class="library-results"></div>
+    <p class="note">This is a sample catalogue, not a live collection of books or journal articles. Real academic databases and library records will be integrated later.</p>
   </div>
 </section>
 
-<!-- INSIGHTS -->
 <section class="page" id="insights">
-  <div class="eyebrow">DATA-DRIVEN EDUCATION</div>
-  <h1 class="page-heading">University Intelligence</h1>
-  <p class="subtitle">Explore how artificial intelligence and data analytics can support institutional development.</p>
-
-  <div class="grid tool-grid">
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">▥</div>
-      <h3>Academic Analytics</h3>
-      <p>Understand how universities can use academic data to identify learning patterns and support students.</p>
-    </div>
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">◎</div>
-      <h3>Institutional Intelligence</h3>
-      <p>Explore AI-assisted decision-making, institutional planning and resource management.</p>
-    </div>
+  <div class="page-heading"><div class="eyebrow">INSTITUTIONAL INTELLIGENCE</div><h1>University Insights</h1><p class="subtitle">A future dashboard for understanding academic activity and institutional performance.</p></div>
+  <div class="grid-3">
+    <div class="module-card"><div class="module-icon" style="background:#edf0ff">▥</div><h3>Academic performance</h3><p>Explore aggregated learning outcomes and academic progress.</p><span class="badge">Planned module</span></div>
+    <div class="module-card"><div class="module-icon" style="background:#e8f8f3">◷</div><h3>Learning engagement</h3><p>Understand student participation and learning patterns.</p><span class="badge">Planned module</span></div>
+    <div class="module-card"><div class="module-icon" style="background:#fff2e6">⌁</div><h3>Research analytics</h3><p>Explore institutional research activity and innovation outputs.</p><span class="badge">Planned module</span></div>
   </div>
-
-  <div class="section-row"><div class="section-heading">Potential applications</div></div>
-
-  <div class="card">
-    <div class="activity-item">
-      <div class="activity-icon">◈</div>
-      <div><strong>Student learning analytics</strong><p>Identify academic support needs and learning trends.</p></div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-icon">▤</div>
-      <div><strong>Resource optimization</strong><p>Improve the allocation of institutional resources.</p></div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-icon">✧</div>
-      <div><strong>Research intelligence</strong><p>Identify research opportunities and emerging academic areas.</p></div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-icon">⬡</div>
-      <div><strong>Institutional planning</strong><p>Support evidence-informed administrative decisions.</p></div>
-    </div>
-  </div>
+  <div class="result">University Insights will eventually use authorised institutional data, appropriate privacy controls and clearly defined analytics indicators. No real institutional data is currently connected.</div>
 </section>
 
-<!-- INNOVATION -->
 <section class="page" id="innovation">
-  <div class="eyebrow">THE FUTURE OF TECHNOLOGY</div>
-  <h1 class="page-heading">Innovation Hub</h1>
-  <p class="subtitle">A space for exploring emerging technologies and their potential to transform universities and society.</p>
-
-  <div class="grid module-grid" style="margin-top:25px">
-    <div class="card module-card">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">◈</div>
-      <h3>Machine Learning</h3>
-      <p>Systems that identify patterns and improve through data.</p>
-    </div>
-    <div class="card module-card">
-      <div class="module-icon" style="background:#fff3e6;color:#e58a35">⚙</div>
-      <h3>Robotics and Automation</h3>
-      <p>Intelligent machines and automated processes.</p>
-    </div>
-    <div class="card module-card">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">✧</div>
-      <h3>Generative AI</h3>
-      <p>Systems capable of generating text, images and other content.</p>
-    </div>
-    <div class="card module-card">
-      <div class="module-icon" style="background:#f2edff;color:#8457d8">▥</div>
-      <h3>Data Science</h3>
-      <p>Transforming data into useful knowledge and insights.</p>
-    </div>
-    <div class="card module-card">
-      <div class="module-icon" style="background:#fff0f3;color:#df5a79">◎</div>
-      <h3>Future Universities</h3>
-      <p>Exploring emerging models of higher education.</p>
-    </div>
-    <div class="card module-card">
-      <div class="module-icon" style="background:#e8f5fa;color:#3289a9">♧</div>
-      <h3>Human-AI Collaboration</h3>
-      <p>Developing meaningful collaboration between people and intelligent systems.</p>
-    </div>
+  <div class="page-heading"><div class="eyebrow">IDEAS INTO IMPACT</div><h1>Innovation Hub</h1><p class="subtitle">A collaborative space for university ideas, experimentation and technology-led solutions.</p></div>
+  <div class="grid-3">
+    <div class="module-card"><div class="module-icon" style="background:#edf0ff">✦</div><h3>Idea development</h3><p>Transform problems into clearly defined innovation opportunities.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#e8f8f3">⚙</div><h3>Prototype laboratory</h3><p>Plan and test early-stage technology solutions.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#fff2e6">◎</div><h3>Research collaboration</h3><p>Connect research ideas with interdisciplinary innovation.</p></div>
   </div>
+  <div class="result">The Innovation Hub is currently a concept workspace. Project submissions, collaboration and prototype management will be developed in a later phase.</div>
 </section>
 
-<!-- RESPONSIBLE AI -->
 <section class="page" id="responsible">
-  <div class="eyebrow">ETHICS AND GOVERNANCE</div>
-  <h1 class="page-heading">Responsible AI Centre</h1>
-  <p class="subtitle">Promoting ethical, transparent and human-centred artificial intelligence in higher education.</p>
-
-  <div class="card" style="margin-top:25px;background:#122344;color:white;border:0">
-    <div class="eyebrow" style="color:#a9c8ff">OUR COMMITMENT</div>
-    <h2 style="font-family:'Space Grotesk';font-size:24px;line-height:1.4">
-      Technology should empower human intelligence, not replace human responsibility.
-    </h2>
-    <p style="color:#c4d3ec;font-size:12px;line-height:1.8;margin-top:12px">
-      Our Uni AI promotes the responsible use of AI through transparency, academic integrity, human oversight and respect for intellectual development.
-    </p>
+  <div class="page-heading"><div class="eyebrow">ETHICS & HUMAN AGENCY</div><h1>Responsible AI Centre</h1><p class="subtitle">Building an academic environment where artificial intelligence is used thoughtfully, fairly and transparently.</p></div>
+  <div class="grid-3">
+    <div class="module-card"><div class="module-icon" style="background:#edf0ff">◇</div><h3>Academic integrity</h3><p>Use AI transparently and follow institutional academic policies.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#e8f8f3">⚖</div><h3>Fairness and inclusion</h3><p>Consider bias, accessibility and equitable outcomes.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#fff2e6">♙</div><h3>Human oversight</h3><p>Keep people responsible for consequential academic decisions.</p></div>
   </div>
-
-  <div class="grid tool-grid">
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">⬡</div>
-      <h3>AI Ethics</h3>
-      <p>Fairness, accountability, transparency and responsible technology development.</p>
-    </div>
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">✓</div>
-      <h3>Academic Integrity</h3>
-      <p>Responsible AI-assisted learning, originality and proper acknowledgement.</p>
-    </div>
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#fff3e6;color:#e58a35">♧</div>
-      <h3>Human Oversight</h3>
-      <p>Keeping people involved in important decisions and AI governance.</p>
-    </div>
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#f2edff;color:#8457d8">▣</div>
-      <h3>Data Privacy</h3>
-      <p>Respecting personal information and safeguarding institutional data.</p>
-    </div>
-  </div>
+  <div class="quote" style="margin-top:17px">AI should augment human capability, not eliminate human responsibility.<strong>RESPONSIBLE AI PRINCIPLE</strong></div>
 </section>
 
-<!-- COMMUNITY -->
 <section class="page" id="community">
-  <div class="eyebrow">COLLABORATION AND KNOWLEDGE SHARING</div>
-  <h1 class="page-heading">University Community</h1>
-  <p class="subtitle">A proposed collaborative space connecting students, lecturers and university researchers.</p>
-
-  <div class="grid tool-grid">
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#eaf1ff;color:#3979f6">♧</div>
-      <h3>Student Community</h3>
-      <p>Collaborative learning, academic discussions and knowledge sharing.</p>
-      <span class="tag">PLANNED FEATURE</span>
-    </div>
-    <div class="card tool-card">
-      <div class="module-icon" style="background:#e8f7f1;color:#159c70">▤</div>
-      <h3>Research Collaboration</h3>
-      <p>Opportunities to connect researchers and explore shared interests.</p>
-      <span class="tag">PLANNED FEATURE</span>
-    </div>
+  <div class="page-heading"><div class="eyebrow">CONNECTED UNIVERSITY</div><h1>University Community</h1><p class="subtitle">A future digital environment for knowledge exchange and academic collaboration.</p></div>
+  <div class="grid-3">
+    <div class="module-card"><div class="module-icon" style="background:#edf0ff">◎</div><h3>Student community</h3><p>Connect students around shared academic interests.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#e8f8f3">▤</div><h3>Academic collaboration</h3><p>Support discussion between lecturers, students and researchers.</p></div>
+    <div class="module-card"><div class="module-icon" style="background:#fff2e6">✉</div><h3>University announcements</h3><p>Share relevant academic and institutional information.</p></div>
   </div>
+  <div class="result">Community accounts, messaging and discussion features will require authentication, moderation and database integration.</div>
 </section>
-
-<footer class="footer">
-  <span>© 2026 Our Uni AI. An intelligent university ecosystem.</span>
-  <span>Intelligence · Innovation · Human Potential</span>
-</footer>
-
+<div class="footer">OUR UNI AI · LEARN · RESEARCH · INNOVATE · TRANSFORM</div>
 </div>
 </main>
 </div>
 
 <script>
-// NAVIGATION
+const pageNames = {
+ dashboard:"Dashboard",learning:"AI Learning Assistant",research:"AI Research Workspace",
+ library:"Smart Digital Library",insights:"University Insights",innovation:"Innovation Hub",
+ responsible:"Responsible AI Centre",community:"University Community"
+};
 
-function navigate(page) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+function showPage(name){
+ if(!pageNames[name]) return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(name).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ document.getElementById("breadcrumb").textContent=pageNames[name];
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
 
-  const target=document.getElementById(page);
-  if(target) target.classList.add('active');
+const chatMessages=document.getElementById("chatMessages");
+const chatInput=document.getElementById("chatInput");
 
-  const link=document.querySelector('[data-page="'+page+'"]');
-  if(link) link.classList.add('active');
-
-  const names={
-    dashboard:'Dashboard',
-    learning:'AI Learning',
-    research:'AI Research',
-    library:'Smart Library',
-    insights:'University Insights',
-    innovation:'Innovation Hub',
-    responsible:'Responsible AI',
-    community:'Community'
-  };
-
-  document.getElementById('breadcrumb').textContent=names[page]||'Dashboard';
-  document.getElementById('sidebar').classList.remove('open');
-  window.scrollTo({top:0,behavior:'smooth'});
+function addMessage(text,type){
+ const wrap=document.createElement("div");
+ wrap.className="message "+(type==="user"?"user":"");
+ const avatar=document.createElement("div");
+ avatar.className="message-avatar";
+ avatar.textContent=type==="user"?"U":"✧";
+ const bodyWrap=document.createElement("div");
+ const body=document.createElement("div");
+ body.className="message-body";
+ body.textContent=text;
+ const time=document.createElement("div");
+ time.className="message-time";
+ time.textContent=type==="user"?"You · Just now":"Uni AI Tutor · Demo response";
+ bodyWrap.append(body,time);
+ wrap.append(avatar,bodyWrap);
+ chatMessages.appendChild(wrap);
+ chatMessages.scrollTop=chatMessages.scrollHeight;
 }
 
-document.querySelectorAll('.nav-link').forEach(link=>{
-  link.addEventListener('click',()=>navigate(link.dataset.page));
+function demoReply(question){
+ const q=question.toLowerCase();
+ if(q.includes("artificial intelligence")||q.includes("what is ai")||q.includes("explain ai")){
+ return "ARTIFICIAL INTELLIGENCE (AI)\n\nArtificial intelligence refers to computer systems designed to perform tasks that typically require aspects of human intelligence.\n\nKey areas include:\n• Machine learning – systems learn patterns from data.\n• Natural language processing – systems process human language.\n• Computer vision – systems interpret images and visual information.\n• Robotics – systems interact with the physical environment.\n\nUNIVERSITY EXAMPLE:\nAn AI learning assistant can help a student explore difficult concepts, generate practice questions and organise revision.\n\nKEY IDEA: AI supports human problem-solving, but its outputs still require critical evaluation.\n\nNote: This is a demonstration explanation, not a live AI-generated answer.";
+ }
+ if(q.includes("study plan")||q.includes("timetable")){
+ return "YOUR SAMPLE SEVEN-DAY STUDY PLAN\n\nMonday: Review lecture notes and identify difficult concepts.\nTuesday: Study Topic 1 and create summary notes.\nWednesday: Read recommended academic materials.\nThursday: Study Topic 2 and practise questions.\nFriday: Review both topics and identify gaps.\nSaturday: Complete a practice assessment.\nSunday: Reflect, revise and plan the next week.\n\nSTUDY TIP: Use focused study sessions, short breaks and active recall. Adapt this plan to your actual course timetable.\n\nThis is a sample plan. A personalised AI study planner will be developed later.";
+ }
+ if(q.includes("notes")||q.includes("revision")){
+ return "A STRUCTURE FOR EFFECTIVE ACADEMIC NOTES\n\n1. Topic – State the subject clearly.\n2. Definition – Explain the central concept.\n3. Key ideas – Record the main arguments or principles.\n4. Examples – Include practical illustrations.\n5. Critical analysis – Identify strengths, limitations and relationships.\n6. Summary – Capture the essential points.\n7. References – Record the sources used.\n\nSTUDY TIP: Rewrite concepts in your own words and test your understanding rather than copying entire passages.";
+ }
+ if(q.includes("qualitative")||q.includes("quantitative")){
+ return "QUALITATIVE AND QUANTITATIVE RESEARCH\n\nQUALITATIVE RESEARCH:\n• Explores experiences, meanings and perspectives.\n• Uses interviews, observations and textual analysis.\n• Often produces non-numerical data.\n\nQUANTITATIVE RESEARCH:\n• Measures variables and examines relationships.\n• Uses surveys, experiments and statistical analysis.\n• Often produces numerical data.\n\nEXAMPLE:\nInterviewing students about their experiences using AI is qualitative. Surveying 200 students about how frequently they use AI is quantitative.\n\nThe choice depends on your research questions and methodology.";
+ }
+ return "Thank you for your academic question:\n\n“"+question+"”\n\nA useful way to approach this topic is to:\n\n1. Identify the main concept or problem.\n2. Define the important academic terms.\n3. Examine the relevant theories and evidence.\n4. Consider practical examples and applications.\n5. Evaluate different perspectives.\n6. Summarise your findings in your own words.\n\nFor a more focused explanation, include your course, topic and the specific concept you are studying.\n\nIMPORTANT: This response is generated by the platform's demonstration logic. It is not a response from a connected AI model.";
+}
+
+function sendMessage(text){
+ const question=(text||chatInput.value).trim();
+ if(!question)return;
+ addMessage(question,"user");
+ chatInput.value="";
+ setTimeout(()=>addMessage(demoReply(question),"assistant"),350);
+}
+document.getElementById("sendBtn").addEventListener("click",()=>sendMessage());
+chatInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}
+});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendMessage(b.dataset.prompt)));
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[char]);
+}
+document.getElementById("generateResearch").addEventListener("click",()=>{
+ const topic=document.getElementById("researchTopic").value.trim();
+ const result=document.getElementById("researchResult");
+ if(!topic){result.innerHTML='<div class="result">Please enter a research topic first.</div>';return;}
+ const safe=escapeHTML(topic);
+ result.innerHTML=`
+ <div class="result">
+ <h3>Demonstration research framework</h3>
+ <strong>Research topic</strong><br>${safe}<br><br>
+ <strong>1. Possible research problem</strong><br>
+ Investigate the current situation, challenges and opportunities associated with ${safe}. Establish what is not yet sufficiently understood.<br><br>
+ <strong>2. Main research question</strong><br>
+ What are the key factors, experiences or outcomes associated with ${safe}?<br><br>
+ <strong>3. Possible research objectives</strong><br>
+ • To examine the current state of ${safe}.<br>
+ • To identify the major challenges and opportunities.<br>
+ • To assess its implications for relevant stakeholders.<br><br>
+ <strong>4. Possible methodology</strong><br>
+ Consider a qualitative, quantitative or mixed-methods design depending on the research question, available data and study population.<br><br>
+ <strong>5. Next step</strong><br>
+ Review relevant literature, narrow the topic and formulate research questions that can be investigated using credible evidence.
+ </div>`;
 });
 
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
+const resources=[
+ {title:"Artificial Intelligence",category:"Technology",description:"Foundational concepts, machine learning, applications and AI ethics."},
+ {title:"Information Science",category:"Information Studies",description:"Information organisation, retrieval, management and knowledge systems."},
+ {title:"Research Methodology",category:"Research",description:"Research design, sampling, data collection and analysis."},
+ {title:"Information Systems",category:"Technology",description:"Digital systems, databases, enterprise systems and organisational information."},
+ {title:"Digital Libraries",category:"Library Science",description:"Digital collections, metadata, information access and preservation."},
+ {title:"Social Informatics",category:"Information Studies",description:"The relationship between technology, people and society."},
+ {title:"Data Analytics",category:"Technology",description:"Data interpretation, statistical analysis and visualisation."},
+ {title:"Academic Writing",category:"Study Skills",description:"Academic structure, referencing, critical writing and scholarly communication."}
+];
+function renderLibrary(query=""){
+ const filtered=resources.filter(r=>(r.title+" "+r.category+" "+r.description).toLowerCase().includes(query.toLowerCase()));
+ const container=document.getElementById("libraryResults");
+ container.innerHTML="";
+ if(!filtered.length){container.innerHTML='<div class="empty">No matching sample categories found.</div>';return;}
+ filtered.forEach(r=>{
+ const item=document.createElement("div");
+ item.className="library-item";
+ const title=document.createElement("strong");title.textContent=r.title;
+ const badge=document.createElement("span");badge.className="badge";badge.textContent=r.category;
+ const desc=document.createElement("p");desc.textContent=r.description;
+ item.append(title,document.createTextNode(" "),badge,desc);
+ container.appendChild(item);
+ });
 }
-
-// DEMONSTRATION NOTIFICATION
-
-function showNotice(title,message) {
-  alert(title+'\n\n'+message);
-}
-
-// LEARNING DEMONSTRATION
-
-function setLearningPrompt(text) {
-  navigate('learning');
-  document.getElementById('learningInput').value=text;
-  document.getElementById('learningInput').focus();
-}
-
-function sendLearning() {
-  const input=document.getElementById('learningInput');
-  const text=input.value.trim();
-  if(!text)return;
-
-  const messages=document.getElementById('learningMessages');
-
-  const user=document.createElement('div');
-  user.className='message user';
-  user.textContent=text;
-  messages.appendChild(user);
-
-  input.value='';
-
-  const reply=document.createElement('div');
-  reply.className='message ai';
-  reply.textContent=
-    'Thank you for your question. Our Uni AI is currently running in frontend demonstration mode. Actual AI-powered answers will become available when we integrate a secure AI service in Phase 4. For now, this conversation demonstrates the intended learning interface.';
-  messages.appendChild(reply);
-
-  messages.scrollTop=messages.scrollHeight;
-}
-
-// RESEARCH DEMONSTRATION
-
-function generateResearch() {
-  const topic=document.getElementById('researchTopic').value.trim();
-  const result=document.getElementById('researchResult');
-
-  if(!topic) {
-    result.innerHTML='<div class="result-box">Please enter a research topic first.</div>';
-    return;
-  }
-
-  result.innerHTML=`
-  <div class="result-box">
-  <strong>Research exploration</strong>
-
-  Subject: ${escapeHTML(topic)}
-
-  Suggested research directions:
-
-  1. Opportunities and applications.
-  2. Challenges and limitations.
-  3. Societal and institutional implications.
-  4. Ethical and governance considerations.
-  5. Future developments and research gaps.
-
-  <br>This is a demonstration framework, not AI-generated research findings.
-  </div>`;
-}
-
-function showResearchFramework() {
-  document.getElementById('frameworkResult').innerHTML=`
-  <div class="result-box">
-  <strong>Academic research framework</strong>
-
-  1. Research title
-  2. Background of the study
-  3. Statement of the problem
-  4. Research objectives
-  5. Research questions
-  6. Literature review
-  7. Research methodology
-  8. Data analysis
-  9. Findings and discussion
-  10. Conclusions and recommendations
-  </div>`;
-}
-
-// LIBRARY DEMONSTRATION
-
-function searchLibrary() {
-  const query=document.getElementById('librarySearch').value.trim();
-  const result=document.getElementById('libraryResult');
-
-  if(!query) {
-    result.innerHTML='<div class="result-box">Enter a subject to begin your search.</div>';
-    return;
-  }
-
-  result.innerHTML=`
-  <div class="result-box">
-  <strong>Library search preview</strong>
-
-  Search term: ${escapeHTML(query)}
-
-  The digital library search interface is ready.
-  Academic database connections and resource indexing will be implemented in a later phase.
-  </div>`;
-}
-
-function libraryCategory(category) {
-  document.getElementById('librarySearch').value=category;
-  searchLibrary();
-}
-
-// GLOBAL SEARCH
-
-function searchPlatform() {
-  const query=document.getElementById('globalSearch').value.toLowerCase().trim();
-
-  if(!query)return;
-
-  const pages=[
-    ['learning',['learning','study','academic','assistant']],
-    ['research',['research','topic','methodology']],
-    ['library',['library','book','resource']],
-    ['insights',['insights','analytics','data']],
-    ['innovation',['innovation','robotics','technology']],
-    ['responsible',['ethics','responsible','privacy']],
-    ['community',['community','collaboration']]
-  ];
-
-  const match=pages.find(item=>
-    item[1].some(keyword=>query.includes(keyword))
-  );
-
-  if(match) navigate(match[0]);
-  else showNotice('Search','No matching module found. Try a different keyword.');
-}
-
-// SAFE TEXT DISPLAY
-
-function escapeHTML(text) {
-  return text.replace(/[&<>"']/g,char=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#039;'
-  })[char]);
-}
+document.getElementById("librarySearch").addEventListener("input",e=>renderLibrary(e.target.value));
+renderLibrary();
 </script>
-
 </body>
 </html>
-

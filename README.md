@@ -14,7 +14,8 @@
 :root{--navy:#101b35;--navy2:#182746;--blue:#526df5;--blue-light:#edf0ff;--purple:#8568e9;--ink:#202b40;--muted:#8791a5;--line:#e9edf4;--bg:#f6f8fc;--white:#fff;--green:#20a779;--shadow:0 12px 35px rgba(25,40,75,.07)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 .app{display:flex;min-height:100vh}
 .sidebar{width:255px;background:var(--navy);color:white;padding:25px 17px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:20;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:3px 9px 29px}
@@ -23,51 +24,75 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .brand-sub{font-size:9px;color:#aab6d1;letter-spacing:1.7px;margin-top:4px}
 .nav-label{font-size:10px;color:#8593b1;font-weight:700;letter-spacing:1.4px;padding:13px 11px 9px}
 .nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#b8c3d9;padding:12px 13px;border-radius:10px;text-align:left;font-size:13px;margin:2px 0;transition:.2s}
-.nav-btn:hover,.nav-btn.active{background:#25385d;color:white}.nav-btn.active{box-shadow:inset 3px 0 #8292ff}
+.nav-btn:hover,.nav-btn.active{background:#25385d;color:white}
+.nav-btn.active{box-shadow:inset 3px 0 #8292ff}
 .nav-icon{width:20px;text-align:center;font-size:16px}
 .sidebar-bottom{margin-top:auto;padding-top:25px}
 .sidebar-note{background:#1b2b4b;border:1px solid #304365;padding:15px;border-radius:13px;font-size:11px;color:#bdc8dc;line-height:1.7}
 .sidebar-note strong{display:block;color:white;margin-bottom:5px;font-size:12px}
 .main{margin-left:255px;width:calc(100% - 255px);min-width:0}
 .topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:10}
-.top-left{display:flex;align-items:center;gap:15px}.breadcrumb{font-size:13px;color:var(--muted)}.breadcrumb strong{color:var(--ink)}
-.top-actions{display:flex;align-items:center;gap:15px}.status{font-size:11px;color:var(--green);background:#eaf8f2;padding:7px 11px;border-radius:20px;font-weight:700}
+.top-left{display:flex;align-items:center;gap:15px}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.breadcrumb strong{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:15px}
+.status{font-size:11px;color:var(--green);background:#eaf8f2;padding:7px 11px;border-radius:20px;font-weight:700}
 .avatar{width:36px;height:36px;background:#e8ebff;color:#526df5;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px}
 .menu-toggle{display:none;border:0;background:white;font-size:21px}
 .content{max-width:1450px;margin:auto;padding:32px 36px 60px}
-.page{display:none;animation:fade .25s ease}.page.active{display:block}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
 @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
 .eyebrow{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
-h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}h1{font-size:29px;letter-spacing:-1px;margin:0 0 9px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 8px}h3{font-size:14px;margin:0 0 7px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}
+h1{font-size:29px;letter-spacing:-1px;margin:0 0 9px}
+h2{font-size:20px;letter-spacing:-.5px;margin:0 0 8px}
+h3{font-size:14px;margin:0 0 7px}
 .subtitle{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
 .hero{background:linear-gradient(115deg,#172747,#283d70 68%,#4d5ec1);border-radius:19px;color:white;padding:31px 34px;position:relative;overflow:hidden;margin-bottom:25px}
 .hero:after{content:"✦";position:absolute;right:7%;top:-42px;font-size:190px;color:rgba(255,255,255,.055)}
-.hero h1{font-size:28px;max-width:650px;position:relative;z-index:1}.hero p{color:#c7d2e9;font-size:13px;max-width:610px;line-height:1.8;position:relative;z-index:1}
+.hero h1{font-size:28px;max-width:650px;position:relative;z-index:1}
+.hero p{color:#c7d2e9;font-size:13px;max-width:610px;line-height:1.8;position:relative;z-index:1}
 .hero-tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.17);padding:7px 11px;border-radius:20px;font-size:10px;margin-bottom:15px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:27px}
 .stat,.panel,.module-card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 12px rgba(20,40,80,.025)}
-.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:33px;height:33px;background:var(--blue-light);border-radius:10px;display:grid;place-items:center;font-size:16px}
-.stat strong{display:block;font-size:25px;font-family:'Plus Jakarta Sans',sans-serif;margin-top:12px}.stat small{font-size:10px;color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px;gap:15px}.section-head p{font-size:12px;color:var(--muted);margin:0}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.stat-icon{width:33px;height:33px;background:var(--blue-light);border-radius:10px;display:grid;place-items:center;font-size:16px}
+.stat strong{display:block;font-size:25px;font-family:'Plus Jakarta Sans',sans-serif;margin-top:12px}
+.stat small{font-size:10px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px;gap:15px}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.module-card{cursor:pointer;transition:.2s}.module-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7dcff}
+.module-card{cursor:pointer;transition:.2s}
+.module-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7dcff}
 .module-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:15px}
-.module-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 15px}.module-link{font-size:11px;color:var(--blue);font-weight:800}
-.two-col{display:grid;grid-template-columns:1.35fr .85fr;gap:17px}.panel{padding:22px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel-head span{font-size:11px;color:var(--muted)}
-.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}
+.module-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 15px}
+.module-link{font-size:11px;color:var(--blue);font-weight:800}
+.two-col{display:grid;grid-template-columns:1.35fr .85fr;gap:17px}
+.panel{padding:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.panel-head span{font-size:11px;color:var(--muted)}
+.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.activity:last-child{border:0}
 .activity-icon{width:34px;height:34px;border-radius:10px;background:#f0f2ff;display:grid;place-items:center}
-.activity strong{font-size:12px;display:block}.activity small{font-size:10px;color:var(--muted)}
-.quote{background:#f4f5ff;border-radius:12px;padding:17px;font-size:12px;line-height:1.8;color:#535f86}.quote strong{display:block;color:#526df5;font-size:10px;margin-top:10px}
-.page-heading{margin-bottom:23px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:18px;align-items:start}
+.activity strong{font-size:12px;display:block}
+.activity small{font-size:10px;color:var(--muted)}
+.quote{background:#f4f5ff;border-radius:12px;padding:17px;font-size:12px;line-height:1.8;color:#535f86}
+.quote strong{display:block;color:#526df5;font-size:10px;margin-top:10px}
+.page-heading{margin-bottom:23px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:18px;align-items:start}
 .chat-panel{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
 .chat-heading{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.chat-heading-left{display:flex;align-items:center;gap:11px}.ai-orb{height:39px;width:39px;border-radius:13px;background:linear-gradient(135deg,#596fff,#9a6ce9);display:grid;place-items:center;color:white;font-size:19px}
-.chat-heading h3{margin:0;font-size:13px}.chat-heading small{font-size:10px;color:var(--green)}
+.chat-heading-left{display:flex;align-items:center;gap:11px}
+.ai-orb{height:39px;width:39px;border-radius:13px;background:linear-gradient(135deg,#596fff,#9a6ce9);display:grid;place-items:center;color:white;font-size:19px}
+.chat-heading h3{margin:0;font-size:13px}
+.chat-heading small{font-size:10px;color:var(--green)}
 .demo-label{font-size:9px;background:#eaf8f2;color:#16845e;padding:6px 9px;border-radius:20px;font-weight:800}
 .chat-messages{height:405px;overflow-y:auto;padding:22px;background:#fcfdff}
-.message{display:flex;gap:10px;margin-bottom:18px;align-items:flex-start}.message.user{flex-direction:row-reverse}
-.message-avatar{height:29px;width:29px;border-radius:10px;flex-shrink:0;background:#edf0ff;display:grid;place-items:center;font-size:13px}.message.user .message-avatar{background:#e5e9f4}
+.message{display:flex;gap:10px;margin-bottom:18px;align-items:flex-start}
+.message.user{flex-direction:row-reverse}
+.message-avatar{height:29px;width:29px;border-radius:10px;flex-shrink:0;background:#edf0ff;display:grid;place-items:center;font-size:13px}
+.message.user .message-avatar{background:#e5e9f4}
 .message-body{max-width:83%;background:white;border:1px solid var(--line);border-radius:4px 13px 13px 13px;padding:12px 14px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
 .message.user .message-body{background:#526df5;color:white;border:0;border-radius:13px 4px 13px 13px}
 .message-time{font-size:9px;color:#a0a8b8;margin-top:5px}
@@ -75,24 +100,76 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}h1{font-size:29px;letter-spa
 .chat-input-wrap{display:flex;align-items:end;border:1px solid #dfe4ef;border-radius:13px;padding:8px;gap:8px}
 .chat-input-wrap textarea{flex:1;border:0;outline:0;resize:none;min-height:39px;max-height:110px;padding:9px;font-size:12px;color:var(--ink)}
 .send-btn,.primary-btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 16px;font-size:11px;font-weight:800}
-.send-btn{height:38px;width:40px;padding:0;font-size:17px}.send-btn:disabled,.primary-btn:disabled{opacity:.55;cursor:wait}
+.send-btn{height:38px;width:40px;padding:0;font-size:17px}
+.send-btn:disabled,.primary-btn:disabled{opacity:.55;cursor:wait}
 .input-hint{font-size:9px;color:#9aa3b3;margin:9px 3px 0}
 .quick-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
 .prompt-chip{border:1px solid #e3e7f1;background:white;color:#66718a;padding:8px 10px;border-radius:20px;font-size:10px}
 .prompt-chip:hover{border-color:var(--blue);color:var(--blue)}
-.tool-card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:13px}.tool-card h3{margin-bottom:12px}
+.tool-card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:13px}
+.tool-card h3{margin-bottom:12px}
 .tool-option{width:100%;background:#fafbfe;border:1px solid #edf0f5;border-radius:9px;padding:11px;text-align:left;font-size:11px;color:#536078;margin:5px 0}
-.tool-option:hover{border-color:#bfc8ff;background:#f5f6ff}.note{font-size:10px;line-height:1.7;color:var(--muted)}
+.tool-option:hover{border-color:#bfc8ff;background:#f5f6ff}
+.note{font-size:10px;line-height:1.7;color:var(--muted)}
 .field{width:100%;padding:12px;border:1px solid #e1e6ef;border-radius:10px;outline:0;font-size:12px;margin:7px 0 13px;background:white}
-.field:focus{border-color:var(--blue)}label{font-size:11px;font-weight:700;color:#5b657a}
+.field:focus{border-color:var(--blue)}
+label{font-size:11px;font-weight:700;color:#5b657a}
 .result{background:#f6f7ff;border:1px solid #e7eaff;border-radius:12px;padding:17px;margin-top:15px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.result h3{margin-bottom:8px}.library-results{display:grid;gap:10px;margin-top:15px}
-.library-item{padding:14px;border:1px solid var(--line);border-radius:11px}.library-item strong{font-size:12px}.library-item p{font-size:11px;color:var(--muted);margin:6px 0}
-.badge{font-size:9px;padding:5px 8px;border-radius:15px;background:#eef1ff;color:#5367dc}
-.footer{text-align:center;font-size:10px;color:#9ba4b5;padding:25px 0}.empty{color:var(--muted);font-size:12px;text-align:center;padding:35px 15px}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.workspace-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tool-card{margin:0}}
-@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{padding:0 17px}.content{padding:23px 17px 45px}.top-actions .status{display:none}.hero{padding:24px}.hero h1{font-size:23px}.two-col{grid-template-columns:1fr}.workspace-tools{grid-template-columns:1fr}.chat-messages{height:390px}}
-@media(max-width:470px){.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.grid-3{grid-template-columns:1fr}.topbar{height:62px}.content{padding-top:20px}h1{font-size:24px}.demo-label{font-size:8px}.chat-heading{padding:14px}}
+.result h3{margin-bottom:8px}
+.library-results{display:grid;gap:12px;margin-top:18px}
+.library-item{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.library-item strong{font-size:13px;line-height:1.5}
+.library-item p{font-size:11px;color:var(--muted);margin:7px 0;line-height:1.6}
+.library-meta{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.badge{font-size:9px;padding:5px 8px;border-radius:15px;background:#eef1ff;color:#5367dc;display:inline-block}
+.library-link{display:inline-block;color:var(--blue);font-size:11px;font-weight:800;text-decoration:none;margin-top:5px}
+.library-link:hover{text-decoration:underline}
+.library-controls{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px auto;gap:9px;align-items:end;margin-top:17px}
+.library-controls .field{margin:0}
+.library-controls button{height:39px}
+.library-section-title{margin:25px 0 8px}
+.library-status{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.7}
+.library-provider{font-size:10px;color:#66718a;background:#f3f5fa;padding:7px 9px;border-radius:8px;display:inline-block;margin:3px 3px 3px 0}
+.summarizer{margin-top:25px;border-top:1px solid var(--line);padding-top:23px}
+.summarizer textarea{min-height:160px;resize:vertical;line-height:1.7}
+.summarizer-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.secondary-btn{background:white;color:#536078;border:1px solid #dfe4ef;border-radius:10px;padding:11px 15px;font-size:11px;font-weight:700}
+.secondary-btn:hover{border-color:var(--blue);color:var(--blue)}
+.footer{text-align:center;font-size:10px;color:#9ba4b5;padding:25px 0}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:35px 15px}
+@media(max-width:1050px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(2,1fr)}
+.workspace{grid-template-columns:1fr}
+.workspace-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tool-card{margin:0}
+.library-controls{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.menu-toggle{display:block}
+.topbar{padding:0 17px}
+.content{padding:23px 17px 45px}
+.hero{padding:24px}
+.hero h1{font-size:23px}
+.two-col{grid-template-columns:1fr}
+.workspace-tools{grid-template-columns:1fr}
+.chat-messages{height:390px}
+}
+@media(max-width:470px){
+.stats{gap:9px}
+.stat{padding:13px}
+.stat strong{font-size:21px}
+.grid-3{grid-template-columns:1fr}
+.topbar{height:62px}
+.content{padding-top:20px}
+h1{font-size:24px}
+.demo-label{font-size:8px}
+.chat-heading{padding:14px}
+.library-controls{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -100,7 +177,10 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}h1{font-size:29px;letter-spa
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
-<div class="brand"><div class="brand-icon">U</div><div><div class="brand-name">Our Uni AI</div><div class="brand-sub">UNIVERSITY INTELLIGENCE</div></div></div>
+<div class="brand">
+<div class="brand-icon">U</div>
+<div><div class="brand-name">Our Uni AI</div><div class="brand-sub">UNIVERSITY INTELLIGENCE</div></div>
+</div>
 
 <div class="nav-label">WORKSPACE</div>
 <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
@@ -149,7 +229,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}h1{font-size:29px;letter-spa
 <div class="grid-3">
 <div class="module-card" data-go="learning"><div class="module-icon" style="background:#edf0ff">✧</div><h3>AI Learning Assistant</h3><p>Explore concepts, ask academic questions and organise your study sessions.</p><span class="module-link">Open learning workspace →</span></div>
 <div class="module-card" data-go="research"><div class="module-icon" style="background:#f2edff">⌕</div><h3>AI Research Workspace</h3><p>Develop research topics, questions, objectives and project frameworks.</p><span class="module-link">Explore research tools →</span></div>
-<div class="module-card" data-go="library"><div class="module-icon" style="background:#e8f8f3">▤</div><h3>Smart Digital Library</h3><p>Search an introductory collection of academic resource categories.</p><span class="module-link">Explore library →</span></div>
+<div class="module-card" data-go="library"><div class="module-icon" style="background:#e8f8f3">▤</div><h3>Smart Digital Library</h3><p>Discover academic books, journal articles and research publications.</p><span class="module-link">Explore library →</span></div>
 <div class="module-card" data-go="insights"><div class="module-icon" style="background:#fff2e6">▥</div><h3>University Insights</h3><p>A future workspace for academic information and institutional analytics.</p><span class="module-link">View insights →</span></div>
 <div class="module-card" data-go="innovation"><div class="module-icon" style="background:#eaf5ff">✦</div><h3>Innovation Hub</h3><p>Explore ideas, prototypes and opportunities for university innovation.</p><span class="module-link">Explore innovation →</span></div>
 <div class="module-card" data-go="responsible"><div class="module-icon" style="background:#fceefa">◇</div><h3>Responsible AI Centre</h3><p>Discover responsible AI principles, academic integrity and human oversight.</p><span class="module-link">Explore principles →</span></div>
@@ -206,7 +286,7 @@ What subject or concept would you like to explore today?</div><div class="messag
 
 <div class="tool-card"><h3>◈ Learning principles</h3><p class="note">Understand before memorising. Evaluate information critically. Use AI as a learning aid, not a substitute for your own academic judgement.</p></div>
 
-<div class="tool-card"><h3>AI connection</h3><span class="badge">Cloudflare Worker</span><p class="note" style="margin-top:10px">Your messages are sent securely through the Cloudflare Worker. The OpenAI API key remains stored as a server-side secret and is not included in this website.</p></div>
+<div class="tool-card"><h3>AI connection</h3><span class="badge">Google Gemini</span><p class="note" style="margin-top:10px">Your messages are sent through the Cloudflare Worker. Your Google Gemini API key remains stored as a server-side secret and is not included in this website.</p></div>
 </aside>
 </div>
 </section>
@@ -221,17 +301,13 @@ What subject or concept would you like to explore today?</div><div class="messag
 <div class="panel">
 <h2>AI Research Topic Explorer</h2>
 <p class="subtitle">Enter a research topic and let Our Uni AI develop an academic research framework.</p>
-
 <label for="researchTopic">Research subject or topic</label>
 <input class="field" id="researchTopic" placeholder="e.g. Artificial intelligence in university education">
-
 <button class="primary-btn" id="generateResearch">✧ Generate research framework</button>
-
 <div id="researchResult" aria-live="polite"></div>
 </div>
 
 <div class="section-head"><div><h2>Your research development process</h2><p>Move systematically from a research idea to a credible study.</p></div></div>
-
 <div class="grid-3">
 <div class="module-card"><div class="module-icon" style="background:#edf0ff">01</div><h3>Problem identification</h3><p>Define the research problem, context and knowledge gap.</p></div>
 <div class="module-card"><div class="module-icon" style="background:#f2edff">02</div><h3>Research questions</h3><p>Develop focused and researchable questions.</p></div>
@@ -244,9 +320,62 @@ What subject or concept would you like to explore today?</div><div class="messag
 </div>
 </section>
 
+<!-- LIVE SMART DIGITAL LIBRARY -->
 <section class="page" id="library">
-<div class="page-heading"><div class="eyebrow">KNOWLEDGE & RESOURCES</div><h1>Smart Digital Library</h1><p class="subtitle">A starting point for discovering academic resource categories and planning your research reading.</p></div>
-<div class="panel"><h2>Explore the academic collection</h2><p class="subtitle">Search the sample categories below.</p><input class="field" id="librarySearch" placeholder="Search books, journals, subjects or resources..."><div id="libraryResults" class="library-results"></div><p class="note">This is a sample catalogue, not a live collection of books or journal articles. Real academic databases and library records will be integrated later.</p></div>
+<div class="page-heading">
+<div class="eyebrow">KNOWLEDGE & RESOURCES</div>
+<h1>Smart Digital Library</h1>
+<p class="subtitle">Discover academic publications, scholarly articles and books through connected research databases.</p>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div><h2>Academic resource discovery</h2><span>Live search across three external scholarly sources</span></div>
+<span class="badge">LIVE SEARCH</span>
+</div>
+
+<label for="librarySearch">Search academic resources</label>
+<div class="library-controls">
+<div>
+<input class="field" id="librarySearch" placeholder="e.g. artificial intelligence in higher education" autocomplete="off">
+</div>
+<div>
+<label for="libraryFromYear">From year</label>
+<input class="field" id="libraryFromYear" type="number" min="1900" max="2100" placeholder="e.g. 2020">
+</div>
+<div>
+<label for="libraryToYear">To year</label>
+<input class="field" id="libraryToYear" type="number" min="1900" max="2100" placeholder="e.g. 2026">
+</div>
+<button class="primary-btn" id="librarySearchBtn">Search</button>
+</div>
+
+<p class="note">Searches OpenAlex, Crossref and Open Library. Results depend on the records available from each provider.</p>
+<div id="libraryStatus" class="library-status" aria-live="polite">Enter a topic above to discover academic resources.</div>
+<div id="libraryProviders"></div>
+<div id="libraryResults" class="library-results"></div>
+</div>
+
+<div class="panel summarizer">
+<div class="eyebrow">GEMINI ACADEMIC TOOL</div>
+<h2>AI Academic Summariser</h2>
+<p class="subtitle">Paste an article abstract, academic passage or reading material to generate structured study notes.</p>
+
+<label for="summaryTitle">Publication or material title</label>
+<input class="field" id="summaryTitle" placeholder="Enter the title of the article or reading">
+
+<label for="summaryText">Academic text or abstract</label>
+<textarea class="field" id="summaryText" rows="8" placeholder="Paste an abstract, article extract or academic reading here..."></textarea>
+
+<div class="summarizer-actions">
+<button class="primary-btn" id="summarizeBtn">✧ Summarise with Gemini</button>
+<button class="secondary-btn" id="clearSummaryBtn">Clear text</button>
+</div>
+
+<p class="note">The summariser processes only the text you provide. It does not automatically download or read the full publication from an external database. Avoid pasting confidential or sensitive material.</p>
+<div id="summaryStatus" aria-live="polite"></div>
+<div id="summaryResult"></div>
+</div>
 </section>
 
 <section class="page" id="insights">
@@ -324,6 +453,30 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 
 const WORKER_URL="https://our-uni-ai-worker.kobijob9.workers.dev/";
 
+async function callAI(message){
+const response=await fetch(WORKER_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message})
+});
+
+let data;
+try{data=await response.json();}
+catch(_){throw new Error("The AI service returned an unreadable response.");}
+
+if(!response.ok){
+throw new Error(data&&data.error?data.error:"The AI service returned HTTP "+response.status+".");
+}
+
+if(!data||typeof data.reply!=="string"||!data.reply.trim()){
+throw new Error("The AI service returned an empty answer.");
+}
+
+return data.reply;
+}
+
+// AI LEARNING ASSISTANT
+
 const chatMessages=document.getElementById("chatMessages");
 const chatInput=document.getElementById("chatInput");
 const sendBtn=document.getElementById("sendBtn");
@@ -346,28 +499,6 @@ wrap.append(avatar,bodyWrap);
 chatMessages.appendChild(wrap);
 chatMessages.scrollTop=chatMessages.scrollHeight;
 return wrap;
-}
-
-async function callAI(message){
-const response=await fetch(WORKER_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({message})
-});
-
-let data;
-try{data=await response.json();}
-catch(_){throw new Error("The AI service returned an unreadable response.");}
-
-if(!response.ok){
-throw new Error(data&&data.error?data.error:"The AI service returned HTTP "+response.status+".");
-}
-
-if(!data||typeof data.reply!=="string"||!data.reply.trim()){
-throw new Error("The AI service returned an empty answer.");
-}
-
-return data.reply;
 }
 
 async function sendMessage(text){
@@ -412,7 +543,7 @@ document.querySelectorAll("[data-prompt]").forEach(button=>{
 button.addEventListener("click",()=>sendMessage(button.dataset.prompt));
 });
 
-// AI-POWERED ACADEMIC RESEARCH ASSISTANT
+// AI RESEARCH WORKSPACE
 
 const researchButton=document.getElementById("generateResearch");
 const researchTopic=document.getElementById("researchTopic");
@@ -429,7 +560,6 @@ return;
 
 researchButton.disabled=true;
 researchButton.textContent="Analysing research topic...";
-
 researchResult.innerHTML="";
 
 const loading=document.createElement("div");
@@ -440,86 +570,51 @@ researchResult.appendChild(loading);
 const prompt=`
 You are the Academic Research Assistant of Our Uni AI, a university intelligence platform.
 
-Your task is to help university students develop rigorous, structured and academically appropriate research proposals.
-
-Analyse the following research topic:
+Develop a detailed academic research framework for this topic:
 
 ${topic}
 
-Generate a detailed research development framework using the following sections:
+Use these sections:
+1. Proposed research title.
+2. Background to the study.
+3. Statement of the research problem.
+4. Provisional research gap.
+5. Main research question.
+6. Three specific research questions.
+7. General and specific research objectives.
+8. Significance of the study.
+9. Relevant theoretical and conceptual frameworks.
+10. Proposed research methodology, including design, population, sampling, data collection and analysis.
+11. Literature review themes.
+12. Ethical considerations.
+13. Scope and limitations.
+14. Expected contributions.
+15. Recommended next steps.
 
-1. PROPOSED RESEARCH TITLE
-Develop a clear, specific and academically appropriate research title.
-
-2. BACKGROUND TO THE STUDY
-Explain the academic context, relevance and importance of the topic.
-
-3. STATEMENT OF THE RESEARCH PROBLEM
-Identify the problem, its implications and the knowledge gap requiring investigation.
-
-4. MAIN RESEARCH QUESTION
-Develop one focused central research question.
-
-5. SPECIFIC RESEARCH QUESTIONS
-Provide three relevant and researchable questions.
-
-6. RESEARCH OBJECTIVES
-Provide one general objective and three specific objectives.
-
-7. SIGNIFICANCE OF THE STUDY
-Explain its potential contribution to students, universities, researchers, policymakers and society where relevant.
-
-8. PROPOSED RESEARCH METHODOLOGY
-Recommend an appropriate research design, target population, sampling technique, data collection instruments and data analysis methods. Explain why they are appropriate.
-
-9. LITERATURE REVIEW THEMES
-Identify five important themes the student should investigate.
-
-10. POSSIBLE RESEARCH LIMITATIONS
-Identify realistic methodological, institutional or practical limitations.
-
-11. SUGGESTED NEXT STEPS
-Provide a practical sequence of actions for developing the research proposal.
-
-ACADEMIC REQUIREMENTS:
-- Use formal university-level academic language.
-- Maintain logical alignment between the problem, questions, objectives and methodology.
-- Be specific to the topic.
-- Do not fabricate academic references, statistics or research findings.
-- Clearly distinguish suggested research directions from established evidence.
-- Avoid presenting hypothetical knowledge gaps as proven facts.
-- Encourage verification through credible scholarly sources.
-- Treat the output as a preliminary framework requiring further academic review.
+Use formal university-level language. Maintain logical alignment between questions, objectives and methodology. Do not fabricate citations, statistics or research findings. Clearly distinguish proposed research directions from established evidence.
 `;
 
 try{
 const reply=await callAI(prompt);
-
 researchResult.innerHTML="";
 
 const resultBox=document.createElement("div");
 resultBox.className="result";
-
 const heading=document.createElement("h3");
 heading.textContent="Your AI-generated research framework";
-
 const output=document.createElement("div");
 output.style.whiteSpace="pre-wrap";
 output.textContent=reply;
-
 resultBox.append(heading,output);
 researchResult.appendChild(resultBox);
 
 }catch(error){
 researchResult.innerHTML="";
-
 const errorBox=document.createElement("div");
 errorBox.className="result";
 errorBox.style.color="#b33b3b";
-errorBox.textContent="Unable to generate the research framework.\n\n"+error.message+"\n\nPlease check your AI service connection and try again.";
-
+errorBox.textContent="Unable to generate the research framework.\n\n"+error.message;
 researchResult.appendChild(errorBox);
-
 }finally{
 researchButton.disabled=false;
 researchButton.textContent="✧ Generate research framework";
@@ -533,46 +628,256 @@ researchButton.click();
 }
 });
 
-// SMART DIGITAL LIBRARY
+// SMART DIGITAL LIBRARY: LIVE ACADEMIC SEARCH
 
-const resources=[
-{title:"Artificial Intelligence",category:"Technology",description:"Foundational concepts, machine learning, applications and AI ethics."},
-{title:"Information Science",category:"Information Studies",description:"Information organisation, retrieval, management and knowledge systems."},
-{title:"Research Methodology",category:"Research",description:"Research design, sampling, data collection and analysis."},
-{title:"Information Systems",category:"Technology",description:"Digital systems, databases, enterprise systems and organisational information."},
-{title:"Digital Libraries",category:"Library Science",description:"Digital collections, metadata, information access and preservation."},
-{title:"Social Informatics",category:"Information Studies",description:"The relationship between technology, people and society."},
-{title:"Data Analytics",category:"Technology",description:"Data interpretation, statistical analysis and visualisation."},
-{title:"Academic Writing",category:"Study Skills",description:"Academic structure, referencing, critical writing and scholarly communication."}
-];
+const librarySearch=document.getElementById("librarySearch");
+const libraryFromYear=document.getElementById("libraryFromYear");
+const libraryToYear=document.getElementById("libraryToYear");
+const librarySearchBtn=document.getElementById("librarySearchBtn");
+const libraryStatus=document.getElementById("libraryStatus");
+const libraryProviders=document.getElementById("libraryProviders");
+const libraryResults=document.getElementById("libraryResults");
 
-function renderLibrary(query=""){
-const filtered=resources.filter(r=>(r.title+" "+r.category+" "+r.description).toLowerCase().includes(query.toLowerCase()));
-const container=document.getElementById("libraryResults");
-container.innerHTML="";
+function safeText(value){
+return value===null||value===undefined||value===""?"Not available":String(value);
+}
 
-if(!filtered.length){
-container.innerHTML='<div class="empty">No matching sample categories found.</div>';
+function createLibraryResult(resource){
+const item=document.createElement("article");
+item.className="library-item";
+
+const title=document.createElement("strong");
+title.textContent=safeText(resource.title);
+
+const meta=document.createElement("div");
+meta.className="library-meta";
+
+const provider=document.createElement("span");
+provider.className="badge";
+provider.textContent=safeText(resource.provider);
+
+const type=document.createElement("span");
+type.className="badge";
+type.textContent=safeText(resource.type);
+
+const year=document.createElement("span");
+year.className="badge";
+year.textContent="Year: "+safeText(resource.year);
+
+meta.append(provider,type,year);
+
+const authors=document.createElement("p");
+authors.textContent="Authors: "+(
+Array.isArray(resource.authors)&&resource.authors.length
+?resource.authors.join(", ")
+:"Not listed"
+);
+
+const extra=document.createElement("p");
+const details=[];
+if(resource.journal)details.push("Publication: "+resource.journal);
+if(resource.doi)details.push("DOI: "+resource.doi);
+if(resource.citations!==undefined)details.push("Citations: "+resource.citations);
+if(resource.openAccess===true)details.push("Open access indicated by provider");
+extra.textContent=details.join(" · ");
+
+item.append(title,meta,authors);
+if(extra.textContent)item.appendChild(extra);
+
+if(resource.url){
+const link=document.createElement("a");
+link.className="library-link";
+link.href=resource.url;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="Open publication or record ↗";
+item.appendChild(link);
+}
+
+return item;
+}
+
+async function searchLibrary(){
+const query=librarySearch.value.trim();
+const fromYear=libraryFromYear.value.trim();
+const toYear=libraryToYear.value.trim();
+
+if(!query){
+libraryStatus.textContent="Please enter a topic, title or keyword to search.";
+librarySearch.focus();
 return;
 }
 
-filtered.forEach(r=>{
-const item=document.createElement("div");
-item.className="library-item";
-const title=document.createElement("strong");
-title.textContent=r.title;
-const badge=document.createElement("span");
-badge.className="badge";
-badge.textContent=r.category;
-const desc=document.createElement("p");
-desc.textContent=r.description;
-item.append(title,document.createTextNode(" "),badge,desc);
-container.appendChild(item);
-});
+if(fromYear&&toYear&&Number(fromYear)>Number(toYear)){
+libraryStatus.textContent="The starting year cannot be later than the ending year.";
+return;
 }
 
-document.getElementById("librarySearch").addEventListener("input",e=>renderLibrary(e.target.value));
-renderLibrary();
+if((fromYear&&!/^\d{4}$/.test(fromYear))||(toYear&&!/^\d{4}$/.test(toYear))){
+libraryStatus.textContent="Please enter publication years using four digits.";
+return;
+}
+
+librarySearchBtn.disabled=true;
+librarySearchBtn.textContent="Searching...";
+libraryStatus.textContent="Searching OpenAlex, Crossref and Open Library. Please wait...";
+libraryProviders.innerHTML="";
+libraryResults.innerHTML="";
+
+try{
+const params=new URLSearchParams({q:query});
+if(fromYear)params.set("fromYear",fromYear);
+if(toYear)params.set("toYear",toYear);
+
+const response=await fetch(
+WORKER_URL+"library/search?"+params.toString()
+);
+
+let data;
+try{data=await response.json();}
+catch(_){throw new Error("The library service returned an unreadable response.");}
+
+if(!response.ok){
+throw new Error(data.error||"The library search failed with HTTP "+response.status+".");
+}
+
+if(!data||!Array.isArray(data.resources)){
+throw new Error("The library service returned an unexpected response.");
+}
+
+const providerNames=Array.isArray(data.providers)?data.providers:[];
+providerNames.forEach(source=>{
+const badge=document.createElement("span");
+badge.className="library-provider";
+badge.textContent=source.provider+": "+(source.success?"Available":"Temporarily unavailable");
+libraryProviders.appendChild(badge);
+});
+
+if(data.resources.length===0){
+libraryStatus.textContent="No matching records were returned. Try a broader search phrase or different keywords.";
+return;
+}
+
+libraryStatus.textContent="Found "+data.resources.length+" academic resource records for “"+query+"”.";
+data.resources.forEach(resource=>{
+libraryResults.appendChild(createLibraryResult(resource));
+});
+
+}catch(error){
+libraryStatus.textContent="Unable to complete the academic search: "+error.message;
+}finally{
+librarySearchBtn.disabled=false;
+librarySearchBtn.textContent="Search";
+}
+}
+
+librarySearchBtn.addEventListener("click",searchLibrary);
+librarySearch.addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+e.preventDefault();
+searchLibrary();
+}
+});
+libraryFromYear.addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+e.preventDefault();
+searchLibrary();
+}
+});
+libraryToYear.addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+e.preventDefault();
+searchLibrary();
+}
+});
+
+// GEMINI ACADEMIC SUMMARISER
+
+const summaryTitle=document.getElementById("summaryTitle");
+const summaryText=document.getElementById("summaryText");
+const summarizeBtn=document.getElementById("summarizeBtn");
+const clearSummaryBtn=document.getElementById("clearSummaryBtn");
+const summaryStatus=document.getElementById("summaryStatus");
+const summaryResult=document.getElementById("summaryResult");
+
+summarizeBtn.addEventListener("click",async()=>{
+const title=summaryTitle.value.trim();
+const text=summaryText.value.trim();
+
+summaryStatus.textContent="";
+summaryResult.innerHTML="";
+
+if(!text){
+summaryStatus.textContent="Please paste an abstract or academic text to summarise.";
+summaryText.focus();
+return;
+}
+
+if(text.length>12000){
+summaryStatus.textContent="The text is too long. Please limit it to 12,000 characters.";
+return;
+}
+
+summarizeBtn.disabled=true;
+summarizeBtn.textContent="Summarising...";
+
+const loading=document.createElement("div");
+loading.className="result";
+loading.textContent="✧ Gemini is analysing the supplied academic material. Please wait...";
+summaryResult.appendChild(loading);
+
+try{
+const response=await fetch(WORKER_URL+"library/summarize",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+title:title||"Academic research material",
+text:text
+})
+});
+
+let data;
+try{data=await response.json();}
+catch(_){throw new Error("The summarisation service returned an unreadable response.");}
+
+if(!response.ok){
+throw new Error(data.error||"The summarisation service returned HTTP "+response.status+".");
+}
+
+if(!data||typeof data.reply!=="string"||!data.reply.trim()){
+throw new Error("Gemini returned an empty summary.");
+}
+
+summaryResult.innerHTML="";
+const resultBox=document.createElement("div");
+resultBox.className="result";
+
+const heading=document.createElement("h3");
+heading.textContent="AI-generated academic summary";
+
+const output=document.createElement("div");
+output.style.whiteSpace="pre-wrap";
+output.textContent=data.reply;
+
+resultBox.append(heading,output);
+summaryResult.appendChild(resultBox);
+summaryStatus.textContent="Summary generated successfully. Review the output against the original material.";
+
+}catch(error){
+summaryResult.innerHTML="";
+summaryStatus.textContent="Summarisation failed: "+error.message;
+}finally{
+summarizeBtn.disabled=false;
+summarizeBtn.textContent="✧ Summarise with Gemini";
+}
+});
+
+clearSummaryBtn.addEventListener("click",()=>{
+summaryTitle.value="";
+summaryText.value="";
+summaryStatus.textContent="";
+summaryResult.innerHTML="";
+});
 
 </script>
 </body>
